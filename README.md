@@ -107,6 +107,7 @@ for systems and security roles.
 | 78 | `nim_solver` | 🎮 Game | Nim's XOR invariant, Sprague-Grundy, impartial games |
 | 79 | `timing_attack` | 🔐 Cybersecurity | Constant-time comparison, side-channel leaks, byte-by-byte attack |
 | 80 | `inotify_demo` | 🐧 Linux Kernel | File watching, event masks, fd-based notification |
+| 81 | `bit_vector` | ⚙️ Pure C | Bitset, popcount, find-first, bitwise ops |
 
 ## Structure
 

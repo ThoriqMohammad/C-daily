@@ -109,6 +109,7 @@ for systems and security roles.
 | 80 | `inotify_demo` | 🐧 Linux Kernel | File watching, event masks, fd-based notification |
 | 81 | `bit_vector` | ⚙️ Pure C | Bitset, popcount, find-first, bitwise ops |
 
+
 ## Structure
 
 Each project has its own folder:

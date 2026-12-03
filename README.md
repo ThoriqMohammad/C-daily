@@ -110,7 +110,7 @@ for systems and security roles.
 | 81 | `bit_vector` | ⚙️ Pure C | Bitset, popcount, find-first, bitwise ops |
 | 82 | `continued_fractions` | 📐 Math | Best rational approximations, convergents, Pell equation |
 | 83 | `mancala_solver` | 🎮 Game | Minimax with memoization, game-tree search |
-
+| 84 | `merkle_tree_demo` | 🔐 Cybersecurity | Hash trees, inclusion proofs, tamper detection |
 
 ## Structure
 

@@ -112,6 +112,7 @@ for systems and security roles.
 | 83 | `mancala_solver` | 🎮 Game | Minimax with memoization, game-tree search |
 | 84 | `merkle_tree_demo` | 🔐 Cybersecurity | Hash trees, inclusion proofs, tamper detection |
 | 85 | `shared_memory_demo` | 🐧 Linux Kernel | mmap MAP_SHARED, shm_open, IPC benchmark |
+| 86 | `crc32` | ⚙️ Pure C | CRC-32/ISO-HDLC, table-driven, error detection |
 
 ## Structure
 

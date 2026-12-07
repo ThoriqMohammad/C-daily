@@ -113,6 +113,8 @@ for systems and security roles.
 | 84 | `merkle_tree_demo` | 🔐 Cybersecurity | Hash trees, inclusion proofs, tamper detection |
 | 85 | `shared_memory_demo` | 🐧 Linux Kernel | mmap MAP_SHARED, shm_open, IPC benchmark |
 | 86 | `crc32` | ⚙️ Pure C | CRC-32/ISO-HDLC, table-driven, error detection |
+| 87 | `hybrid_encryption` | 🔐 Cybersecurity | RSA + cipher, session keys, authenticated encryption caveat |
+| 88 | `battleship_ai` | 🎮 Game | Probability density, Bayesian targeting, hidden-state search |
 
 ## Structure
 

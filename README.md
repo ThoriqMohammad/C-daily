@@ -115,6 +115,7 @@ for systems and security roles.
 | 86 | `crc32` | ⚙️ Pure C | CRC-32/ISO-HDLC, table-driven, error detection |
 | 87 | `hybrid_encryption` | 🔐 Cybersecurity | RSA + cipher, session keys, authenticated encryption caveat |
 | 88 | `battleship_ai` | 🎮 Game | Probability density, Bayesian targeting, hidden-state search |
+| 89 | `linear_regression` | 📐 Math | Least squares, normal equations, QR, numerical stability |
 
 ## Structure
 

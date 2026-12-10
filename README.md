@@ -117,6 +117,7 @@ for systems and security roles.
 | 88 | `battleship_ai` | 🎮 Game | Probability density, Bayesian targeting, hidden-state search |
 | 89 | `linear_regression` | 📐 Math | Least squares, normal equations, QR, numerical stability |
 | 90 | `seccomp_demo` | 🐧 Linux Kernel | Syscall filtering, BPF, sandbox primitive |
+| 91 | `capabilities_demo` | 🔐 Cybersecurity | Five capability sets, irrevocable drops, privilege granularity |
 
 ## Structure
 

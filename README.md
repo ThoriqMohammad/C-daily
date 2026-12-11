@@ -118,6 +118,7 @@ for systems and security roles.
 | 89 | `linear_regression` | 📐 Math | Least squares, normal equations, QR, numerical stability |
 | 90 | `seccomp_demo` | 🐧 Linux Kernel | Syscall filtering, BPF, sandbox primitive |
 | 91 | `capabilities_demo` | 🔐 Cybersecurity | Five capability sets, irrevocable drops, privilege granularity |
+| 92 | `varint` | ⚙️ Pure C | Variable-length integers, zigzag encoding, protobuf-style |
 
 ## Structure
 

@@ -119,6 +119,7 @@ for systems and security roles.
 | 90 | `seccomp_demo` | 🐧 Linux Kernel | Syscall filtering, BPF, sandbox primitive |
 | 91 | `capabilities_demo` | 🔐 Cybersecurity | Five capability sets, irrevocable drops, privilege granularity |
 | 92 | `varint` | ⚙️ Pure C | Variable-length integers, zigzag encoding, protobuf-style |
+| 93 | `xor_shred` | 🔐 Cybersecurity | Overwrite-then-delete, fsync per pass, shredding caveats |
 
 ## Structure
 

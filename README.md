@@ -120,6 +120,7 @@ for systems and security roles.
 | 91 | `capabilities_demo` | 🔐 Cybersecurity | Five capability sets, irrevocable drops, privilege granularity |
 | 92 | `varint` | ⚙️ Pure C | Variable-length integers, zigzag encoding, protobuf-style |
 | 93 | `xor_shred` | 🔐 Cybersecurity | Overwrite-then-delete, fsync per pass, shredding caveats |
+| 94 | `matrix_eigenvalues` | 📐 Math | Power iteration, QR algorithm, Householder QR |
 
 ## Structure
 

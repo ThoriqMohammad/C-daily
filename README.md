@@ -121,6 +121,7 @@ for systems and security roles.
 | 92 | `varint` | ⚙️ Pure C | Variable-length integers, zigzag encoding, protobuf-style |
 | 93 | `xor_shred` | 🔐 Cybersecurity | Overwrite-then-delete, fsync per pass, shredding caveats |
 | 94 | `matrix_eigenvalues` | 📐 Math | Power iteration, QR algorithm, Householder QR |
+| 95 | `chess_perft` | 🎮 Game | Move generation validation via perft counting |
 
 ## Structure
 

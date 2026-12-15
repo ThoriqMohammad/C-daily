@@ -122,6 +122,7 @@ for systems and security roles.
 | 93 | `xor_shred` | 🔐 Cybersecurity | Overwrite-then-delete, fsync per pass, shredding caveats |
 | 94 | `matrix_eigenvalues` | 📐 Math | Power iteration, QR algorithm, Householder QR |
 | 95 | `chess_perft` | 🎮 Game | Move generation validation via perft counting |
+| 96 | `cbc_bit_flipping` | 🔐 Cybersecurity | CBC mode malleability, bit-flip attack |
 
 ## Structure
 

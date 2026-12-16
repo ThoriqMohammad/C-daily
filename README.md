@@ -123,6 +123,7 @@ for systems and security roles.
 | 94 | `matrix_eigenvalues` | 📐 Math | Power iteration, QR algorithm, Householder QR |
 | 95 | `chess_perft` | 🎮 Game | Move generation validation via perft counting |
 | 96 | `cbc_bit_flipping` | 🔐 Cybersecurity | CBC mode malleability, bit-flip attack |
+| 97 | `mandelbrot` | 📐 Math | Complex iteration, escape-time fractal, ASCII rendering |
 
 ## Structure
 

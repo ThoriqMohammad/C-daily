@@ -124,6 +124,7 @@ for systems and security roles.
 | 95 | `chess_perft` | 🎮 Game | Move generation validation via perft counting |
 | 96 | `cbc_bit_flipping` | 🔐 Cybersecurity | CBC mode malleability, bit-flip attack |
 | 97 | `mandelbrot` | 📐 Math | Complex iteration, escape-time fractal, ASCII rendering |
+| 98 | `julia_set` | 📐 Math | Fixed-c fractal iteration, Mandelbrot role-swap, classic Julia sets |
 
 ## Structure
 

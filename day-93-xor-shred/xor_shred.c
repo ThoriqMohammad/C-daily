@@ -202,12 +202,16 @@ int main(int argc, char *argv[])
     int passes = DEFAULT_PASSES;
     if (argc == 3)
     {
-        passes = atoi(argv[2]);
-        if (passes < 1 || passes > 100)
+        char *end = NULL;
+        errno = 0;
+        long parsed = strtol(argv[2], &end, 10);
+        if (errno != 0 || end == argv[2] || *end != '\0' ||
+            parsed < 1 || parsed > 100)
         {
             fprintf(stderr, "Passes must be between 1 and 100\n");
             return 1;
         }
+        passes = (int)parsed;
     }
 
     if (shred_file(path, passes) < 0)

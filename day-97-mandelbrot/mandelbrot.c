@@ -26,7 +26,7 @@
  *      a. Known points are inside the set (c = 0, c = -1).
  *      b. Known points are outside (c = 2, c = 1+i).
  *      c. The escape-radius check is correct (|c| > 2 escapes
- *         immediately).
+ *         at iteration 1).
  *      d. The iteration count is deterministic and matches a
  *         hand-computed value for a specific point.
  *
@@ -113,8 +113,10 @@ static int escape_count(double cr, double ci)
 static char escape_char(int count)
 {
     if (count == MAX_ITER) return '#';
-    /* Normalize: 0 = fast escape, MAX_ITER = slow escape */
-    int bucket = count * 5 / MAX_ITER;
+    /* Escape counts cluster at the low end, so a linear
+     * scale maps almost everything outside to ' '. A sqrt
+     * scale spreads the low counts across the gradient. */
+    int bucket = (int)(sqrt((double)count / MAX_ITER) * 5);
     static const char gradient[] = " .:+*";
     if (bucket >= 5) bucket = 4;
     return gradient[bucket];
@@ -134,11 +136,11 @@ static void render(int width, int height)
      * aspect, characters get stretched. We use a "char cell
      * is half as tall as wide" correction so the rendering
      * looks roughly square. */
-    double char_aspect = 2.0;   /* height/width of a terminal char */
+    
     double x_range = x_max - x_min;
     double y_range = y_max - y_min;
-    double pixel_x_size = x_range / width;
-    double pixel_y_size = y_range / height;
+    
+    
     /* If pixels are wider than tall, we skip drawing some
      * to keep the image proportional. Alternatively, we can
      * just accept the stretch. For a demo, accept the
@@ -155,16 +157,16 @@ static void render(int width, int height)
         }
         putchar('\n');
     }
-    (void)char_aspect;
-    (void)pixel_x_size;
-    (void)pixel_y_size;
-}
+}    
 
 /* ---------- self-tests ---------- */
+
+static int failures = 0;
 
 static void check(const char *label, int condition)
 {
     printf("  %-55s %s\n", label, condition ? "ok" : "FAIL");
+    if (!condition) failures++;
 }
 
 static void test_known_points(void)
@@ -183,7 +185,7 @@ static void test_known_points(void)
     check("c = -0.5 is in the set",
           escape_count(-0.5, 0.0) == MAX_ITER);
 
-    /* c = 2: z = 2, 6, 38, ... escapes immediately. */
+    /* c = 2: z = 2, 6, 38, ... escapes at iteration 2. */
     check("c = 2 escapes (outside set)",
           escape_count(2.0, 0.0) < MAX_ITER);
 
@@ -203,8 +205,8 @@ static void test_escape_radius(void)
     printf("Test 2: escape radius check\n");
 
     /* |c| > 2 implies escape. |3| = 3 > 2. */
-    check("c = 3 (|c| > 2) escapes immediately",
-          escape_count(3.0, 0.0) == 0);
+      check("c = 3 (|c| > 2) escapes at iteration 1",
+          escape_count(3.0, 0.0) == 1);
 
     /* |c| = 2: the boundary. Some points on the boundary
      * are in the set, some aren't (they're on the edge of
@@ -268,22 +270,45 @@ static void test_ascii_gradient(void)
           escape_char(MAX_ITER) == '#');
     check("count = 0 maps to ' '",
           escape_char(0) == ' ');
-    check("count = MAX_ITER/2 maps to ':' or similar",
-          escape_char(MAX_ITER / 2) == ':');
+    check("count = MAX_ITER/2 maps to '+' (sqrt scale)",
+          escape_char(MAX_ITER / 2) == '+');
 
     printf("\n");
+}
+
+static int parse_dim(const char *arg, int lo, int hi, int *out)
+{
+    char *end;
+    long v = strtol(arg, &end, 10);
+    if (*end != '\0' || end == arg || v < lo || v > hi)
+        return 0;
+    *out = (int)v;
+    return 1;
 }
 
 int main(int argc, char *argv[])
 {
     int width = 80, height = 40;
-    if (argc >= 3)
+    if (argc == 3)
     {
-        width = atoi(argv[1]);
-        height = atoi(argv[2]);
-        if (width < 10 || width > 300) width = 80;
-        if (height < 10 || height > 100) height = 40;
+        if (!parse_dim(argv[1], 10, 300, &width) ||
+            !parse_dim(argv[2], 10, 100, &height))
+        {
+            fprintf(stderr,
+                "usage: %s [width 10-300 height 10-100]\n",
+                argv[0]);
+            return 1;
+        }
     }
+    else if (argc != 1)
+    {
+        fprintf(stderr,
+            "usage: %s [width 10-300 height 10-100]\n",
+            argv[0]);
+        return 1;
+    }
+
+
 
     printf("====================================\n");
     printf("            MANDELBROT              \n");
@@ -297,6 +322,11 @@ int main(int argc, char *argv[])
     printf("Render (%dx%d):\n\n", width, height);
     render(width, height);
 
-    printf("\nAll tests complete.\n");
+    if (failures > 0)
+    {
+        printf("\n%d test(s) FAILED.\n", failures);
+        return 1;
+    }
+    printf("\nAll tests passed.\n");
     return 0;
 }

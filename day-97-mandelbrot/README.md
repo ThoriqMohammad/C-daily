@@ -14,8 +14,7 @@ gcc -Wall -Wextra -std=c99 -o mandelbrot mandelbrot.c -lm
 ./mandelbrot 120 40         # custom size
 ```
 
-`-lm` is required for `fabs` (not actually used in the current
-code, but standard for math demos — see notes).
+-lm is required for sqrt, used by the gradient mapping.
 
 ## How it works
 
@@ -91,9 +90,9 @@ tests with 14 total assertions.
 | Test | What it verifies |
 |------|------------------|
 | 1. Known points | c=0, c=-1, c=-0.5 are in the set; c=2, c=1+i, c=3 are outside |
-| 2. Escape radius | c=3 escapes immediately; c=-2 stays bounded (boundary case); c=2 escapes at iteration 2 |
+| 2. Escape radius | c=3 escapes at iteration 1; c=-2 stays bounded (boundary case); c=2 escapes at iteration 2 |
 | 3. Iteration counts | Specific points escape at specific iteration numbers |
-| 4. ASCII gradient | MAX_ITER → `#`, 0 → ` `, MAX_ITER/2 → `:` |
+| 4. ASCII gradient | MAX_ITER → `#`, 0 → ` `, MAX_ITER/2 → `+`` |
 
 Test 1 is the core correctness check: points known (mathematically)
 to be in the set must return `MAX_ITER` (indicating no escape),
@@ -139,26 +138,10 @@ and the demo handles it correctly (comparison uses `>` not
   `sqrt`, which is slower and less precise. The squared
   comparison is equivalent and standard.
 
-- **The `char_aspect` variable is unused.** In a real
-  implementation, terminal characters are typically
-  twice as tall as they are wide, so a mathematically
-  square image appears stretched. The demo accepts the
-  stretch (simple) rather than compensating. The unused
-  variable is a leftover from an earlier draft; it can
-  be removed.
+- **Aspect ratio is not corrected.** Terminal characters are about twice as tall as wide, so the render is stretched vertically.
 
-- **`-lm` is linked but not strictly needed.** The current
-  code doesn't call any `libm` functions (`fabs` is unused).
-  `-lm` is a defensive habit for math demos; harmless
-  but technically redundant here. If you remove `-lm`,
-  the code should still compile.
 
-- **`height` rendering direction:** pixel `py = 0` is the
-  top of the terminal. In mathematical coordinates, we want
-  the top of the plot to be `y_max` (positive imaginary),
-  not `y_min`. The formula `im = y_max - (py / height) * y_range`
-  achieves this: at `py = 0`, `im = y_max`; at `py = height - 1`,
-  `im = y_min + y_range/height` (approximately `y_min`).
+- **-lm is required.** The gradient mapping calls sqrt from libm.
 
 - **Pixel aspect ratio:** the region is 3.5 wide by 2.0 tall
   (ratio 1.75:1). A terminal of 80×40 has a 2:1 ratio

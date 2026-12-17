@@ -104,6 +104,14 @@
 #define BUFFER_SIZE (NUM_INTS * sizeof(int))
 #define PIPE_CHUNK  65536               /* pipe in 64 KB chunks */
 
+static void sleep_ms(long ms)
+{
+    struct timespec ts;
+    ts.tv_sec = ms / 1000;
+    ts.tv_nsec = (ms % 1000) * 1000000L;
+    nanosleep(&ts, NULL);
+}
+
 /* ---------- helpers ---------- */
 
 static uint64_t now_ns(void)
@@ -179,7 +187,7 @@ static void demo_anonymous(void)
     if (pid == 0)
     {
         /* Child: wait briefly for parent to write, then read */
-        usleep(100000);   /* 100ms — crude sync; see note below */
+        sleep_ms(100);   /* 100ms — crude sync; see note below */
 
         uint64_t sum = 0;
         for (int i = 0; i < NUM_INTS; i++)
@@ -249,7 +257,7 @@ static void demo_pipe_comparison(void)
         }
         uint64_t t1 = now_ns();
 
-        printf("  Child: read %d bytes from pipe in %.3f ms\n",
+        printf("  Child: read %zu bytes from pipe in %.3f ms\n",
                BUFFER_SIZE, (t1 - t0) / 1e6);
         printf("  Child: sum = %llu (expected %llu)\n\n",
                (unsigned long long)sum,
@@ -275,7 +283,7 @@ static void demo_pipe_comparison(void)
     }
     uint64_t t1 = now_ns();
 
-    printf("  Parent: wrote %d bytes to pipe in %.3f ms\n",
+    printf("  Parent: wrote %zu bytes to pipe in %.3f ms\n",
            BUFFER_SIZE, (t1 - t0) / 1e6);
     printf("  Parent: pipe involves kernel copies per byte\n\n");
 
@@ -360,7 +368,7 @@ static void demo_named(void)
 
 /* ---------- synchronization notes ---------- */
 
-/* The demos above use `usleep(100000)` to coordinate parent
+/* The demos above use `sleep_ms(100)` to coordinate parent
  * and child. That's a crude hack: it assumes the parent
  * finishes writing within 100ms and the child reads after.
  * In a real system, that assumption fails under load, and
@@ -368,10 +376,10 @@ static void demo_named(void)
  *
  * The naive approach: a shared volatile flag.
  *
- *   volatile int *flag = shared;   /* first bytes of the region */
+ *   volatile int *flag = shared;   // first bytes of the region
  *   *flag = 0;
- *   /* producer: *flag = 1; */
- *   /* consumer: while (*flag == 0) { } */
+ *   // producer: *flag = 1; 
+ *   // consumer: while (*flag == 0) { } 
  *
  * This "works" on x86 in practice, but is NOT portable and
  * NOT correct:
@@ -404,7 +412,7 @@ static void demo_named(void)
 static void demo_sync_warning(void)
 {
     printf("--- 4. Synchronization: why it's hard ---\n\n");
-    printf("  The demo uses usleep() for simplicity.\n");
+    printf("  The demo uses sleep_ms() for simplicity.\n");
     printf("  In real code, shared state needs explicit sync:\n\n");
     printf("    volatile int flag = 0;    // NOT enough:\n");
     printf("                              // - compiler may cache\n");
@@ -426,7 +434,7 @@ static void bench(void)
 {
     printf("--- Benchmark: shared memory vs pipe ---\n\n");
 
-    printf("  Data volume: %d ints = %d bytes (%.1f MB)\n\n",
+    printf("  Data volume: %d ints = %zu bytes (%.1f MB)\n\n",
            NUM_INTS, BUFFER_SIZE, BUFFER_SIZE / (1024.0 * 1024.0));
 
     /* Repeat a few times for stability */
@@ -445,7 +453,7 @@ static void bench(void)
         pid_t pid = fork();
         if (pid == 0)
         {
-            usleep(50000);
+            sleep_ms(50);
             uint64_t sum = 0;
             for (int i = 0; i < NUM_INTS; i++) sum += (uint64_t)shared[i];
             _exit(sum == 0 ? 1 : 0);   /* signal success via exit code */

@@ -94,6 +94,9 @@
 #include <string.h>
 #include <stdint.h>
 #include <math.h>
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 #define MAX_TERMS   64
 
@@ -168,14 +171,13 @@ static int cf_evaluate(const long long *terms, int n, long long *out_p, long lon
     {
         /* new_p / new_q = terms[i] + q/p */
         /* = (terms[i] * p + q) / p */
-        long long new_p = terms[i] * p + q;
-        long long new_q = p;
-
-        if (terms[i] != 0 && (new_p / terms[i] != p || new_p - terms[i] * p != q))
+        long long prod, new_p;
+        if (__builtin_mul_overflow(terms[i], p, &prod) ||
+            __builtin_add_overflow(prod, q, &new_p))
         {
-            /* Overflow check */
             return -1;
         }
+        long long new_q = p;
         p = new_p;
         q = new_q;
     }
@@ -197,7 +199,7 @@ static int cf_evaluate(const long long *terms, int n, long long *out_p, long lon
  *   k_i = a_i * k_{i-1} + k_{i-2}
  *
  * The convergent at index i is h_i / k_i. */
-static void print_convergents(const char *label, const long long *terms, int n)
+static void print_convergents(const char *label, const long long *terms, int n, double target)
 {
     printf("%s\n", label);
     printf("  CF = [");
@@ -218,11 +220,11 @@ static void print_convergents(const char *label, const long long *terms, int n)
         long long h = terms[i] * h_prev1 + h_prev2;
         long long k = terms[i] * k_prev1 + k_prev2;
 
-        printf("  %-3d  %-20lld  %-20.15f  ",
-               i, h, (double)h / (double)k);
-
-        /* For comparison with known values, compute error */
-        printf("\n");
+        char frac[48];
+        snprintf(frac, sizeof(frac), "%lld/%lld", h, k);
+        double dec = (double)h / (double)k;
+        printf("  %-3d  %-20s  %-20.15f  %.3e\n",
+               i, frac, dec, fabs(dec - target));
 
         h_prev2 = h_prev1;  h_prev1 = h;
         k_prev2 = k_prev1;  k_prev1 = k;
@@ -510,7 +512,7 @@ int main(int argc, char *argv[])
         char label[80];
         snprintf(label, sizeof(label),
                  "sqrt(2) = [1; 2, 2, 2, ...] (first %d terms)", n);
-        print_convergents(label, terms, n);
+        print_convergents(label, terms, n, sqrt(2.0));
         return 0;
     }
 
@@ -522,7 +524,7 @@ int main(int argc, char *argv[])
         char label[80];
         snprintf(label, sizeof(label),
                  "phi = (1+sqrt(5))/2 = [1; 1, 1, 1, ...]");
-        print_convergents(label, terms, 20);
+        print_convergents(label, terms, 20, (1.0 + sqrt(5.0)) / 2.0);
         return 0;
     }
 
@@ -541,7 +543,7 @@ int main(int argc, char *argv[])
     {
         long long pi_cf[] = { 3, 7, 15, 1, 292, 1, 1, 1 };
         print_convergents("pi = [3; 7, 15, 1, 292, 1, ...]",
-                          pi_cf, 8);
+                          pi_cf, 8, M_PI);
     }
 
     printf("All tests complete.\n");

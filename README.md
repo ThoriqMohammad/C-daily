@@ -125,6 +125,7 @@ for systems and security roles.
 | 96 | `cbc_bit_flipping` | 🔐 Cybersecurity | CBC mode malleability, bit-flip attack |
 | 97 | `mandelbrot` | 📐 Math | Complex iteration, escape-time fractal, ASCII rendering |
 | 98 | `julia_set` | 📐 Math | Fixed-c fractal iteration, Mandelbrot role-swap, classic Julia sets |
+| 99 | `checkers` | 🎮 Game | Mandatory captures, multi-jump, minimax with alpha-beta |
 
 ## Structure
 

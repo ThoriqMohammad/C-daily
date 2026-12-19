@@ -126,6 +126,7 @@ for systems and security roles.
 | 97 | `mandelbrot` | 📐 Math | Complex iteration, escape-time fractal, ASCII rendering |
 | 98 | `julia_set` | 📐 Math | Fixed-c fractal iteration, Mandelbrot role-swap, classic Julia sets |
 | 99 | `checkers` | 🎮 Game | Mandatory captures, multi-jump, minimax with alpha-beta |
+| 100 | `mini_tls` | 🔐 Cybersecurity | TLS-shaped handshake: DH, RSA signature, key derivation, records |
 
 ## Structure
 

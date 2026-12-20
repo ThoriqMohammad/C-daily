@@ -83,7 +83,7 @@
 enum { PIECE_I, PIECE_O, PIECE_T, PIECE_S, PIECE_Z, PIECE_J, PIECE_L, NUM_PIECES };
 
 /* Each piece is a 4x4 grid. A '#' means a filled cell. */
-static const char PIECE_SHAPES[NUM_PIECES][4][4] = {
+static const char PIECE_SHAPES[NUM_PIECES][4][5] = {
     /* I */ { "....", "####", "....", "...." },
     /* O */ { "....", ".##.", ".##.", "...." },
     /* T */ { "....", "###.", ".#..", "...." },

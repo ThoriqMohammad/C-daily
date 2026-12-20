@@ -106,7 +106,7 @@ key legend.
 
 ## Tests
 
-The self-tests print `ok`/`FAIL`. There are 5 tests with 14
+The self-tests print `ok`/`FAIL`. There are 5 tests with 17
 assertions.
 
 | Test | What it verifies |

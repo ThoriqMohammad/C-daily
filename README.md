@@ -127,6 +127,7 @@ for systems and security roles.
 | 98 | `julia_set` | 📐 Math | Fixed-c fractal iteration, Mandelbrot role-swap, classic Julia sets |
 | 99 | `checkers` | 🎮 Game | Mandatory captures, multi-jump, minimax with alpha-beta |
 | 100 | `mini_tls` | 🔐 Cybersecurity | TLS-shaped handshake: DH, RSA signature, key derivation, records |
+| 101 | `tetris` | 🎮 Game | Tetromino rotation, collision, line clearing, scoring |
 
 ## Structure
 

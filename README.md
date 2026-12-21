@@ -128,6 +128,7 @@ for systems and security roles.
 | 99 | `checkers` | 🎮 Game | Mandatory captures, multi-jump, minimax with alpha-beta |
 | 100 | `mini_tls` | 🔐 Cybersecurity | TLS-shaped handshake: DH, RSA signature, key derivation, records |
 | 101 | `tetris` | 🎮 Game | Tetromino rotation, collision, line clearing, scoring |
+| 102 | `gaussian_elimination` | 📐 Math | Partial pivoting, LU decomposition, multi-RHS solve |
 
 ## Structure
 

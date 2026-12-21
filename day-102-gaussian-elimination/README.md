@@ -102,7 +102,7 @@ Both give `x = 1, y = 3`.
 ## Tests
 
 The self-tests print `ok`/`FAIL` for each check. There are 5
-tests with 15 assertions.
+tests with 17 assertions.
 
 | Test | What it verifies |
 |------|------------------|

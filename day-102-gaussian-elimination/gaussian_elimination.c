@@ -91,14 +91,6 @@ typedef struct
     double v[MAX_N];
 } vector_t;
 
-static void mat_identity(matrix_t *m, int n)
-{
-    m->n = n;
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++)
-            m->a[i][j] = (i == j) ? 1.0 : 0.0;
-}
-
 /* Compute ||b||_inf (max absolute value). */
 static double vec_norm_inf(const vector_t *v)
 {

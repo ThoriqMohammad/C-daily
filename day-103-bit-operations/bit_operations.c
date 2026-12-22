@@ -383,7 +383,7 @@ static void test_practical_examples(void)
     uint64_t x = 0b1010101010101010ULL;
     int pos = 5;
     uint64_t masked = x & (~0ULL << pos);
-    int next_set = (masked == 0) ? -1 : ctz64(masked) + pos;
+    int next_set = (masked == 0) ? -1 : ctz64(masked);
     /* In 0b...1010, bits 1, 3, 5, 7, ... are set. Next after
      * position 5 (inclusive) is position 5. */
     printf("  Next set bit after pos 5: %d\n", next_set);

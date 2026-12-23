@@ -129,7 +129,8 @@ for systems and security roles.
 | 100 | `mini_tls` | 🔐 Cybersecurity | TLS-shaped handshake: DH, RSA signature, key derivation, records |
 | 101 | `tetris` | 🎮 Game | Tetromino rotation, collision, line clearing, scoring |
 | 102 | `gaussian_elimination` | 📐 Math | Partial pivoting, LU decomposition, multi-RHS solve |
-
+| 103 | `bit_operations_demo` | ⚙️ Pure C | Popcount, ctz, clz, bit reversal, SWAR techniques |
+| 104 | `simplex_method` | 📐 Math | Linear programming, tableau pivot, Bland's rule |
 ## Structure
 
 Each project has its own folder:

@@ -131,6 +131,8 @@ for systems and security roles.
 | 102 | `gaussian_elimination` | 📐 Math | Partial pivoting, LU decomposition, multi-RHS solve |
 | 103 | `bit_operations_demo` | ⚙️ Pure C | Popcount, ctz, clz, bit reversal, SWAR techniques |
 | 104 | `simplex_method` | 📐 Math | Linear programming, tableau pivot, Bland's rule |
+| 105 | `gomoku` | 🎮 Game | Five-in-a-row, 15x15 board, minimax with move ordering |
+
 ## Structure
 
 Each project has its own folder:

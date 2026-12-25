@@ -132,6 +132,7 @@ for systems and security roles.
 | 103 | `bit_operations_demo` | ⚙️ Pure C | Popcount, ctz, clz, bit reversal, SWAR techniques |
 | 104 | `simplex_method` | 📐 Math | Linear programming, tableau pivot, Bland's rule |
 | 105 | `gomoku` | 🎮 Game | Five-in-a-row, 15x15 board, minimax with move ordering |
+| 106 | `io_uring_demo` | 🐧 Linux Kernel | io_uring: SQ/CQ rings, batched async I/O, kernel 5.1+ |
 
 ## Structure
 

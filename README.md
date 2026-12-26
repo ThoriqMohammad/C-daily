@@ -133,6 +133,7 @@ for systems and security roles.
 | 104 | `simplex_method` | 📐 Math | Linear programming, tableau pivot, Bland's rule |
 | 105 | `gomoku` | 🎮 Game | Five-in-a-row, 15x15 board, minimax with move ordering |
 | 106 | `io_uring_demo` | 🐧 Linux Kernel | io_uring: SQ/CQ rings, batched async I/O, kernel 5.1+ |
+| 107 | `csv_parser` | ⚙️ Pure C | CSV state machine, quoted fields, escaped quotes |
 
 ## Structure
 

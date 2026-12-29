@@ -136,6 +136,7 @@ for systems and security roles.
 | 107 | `csv_parser` | ⚙️ Pure C | CSV state machine, quoted fields, escaped quotes |
 | 108 | `getaddrinfo_demo` | 🐧 Linux Kernel | Hostname resolution, IPv4/IPv6, service names, hints |
 | 109 | `bignum_factorials` | ⚙️ Pure C | Decimal bignums, carry propagation, 100! in 158 digits |
+| 110 | `quicksort` | ⚙️ Pure C | Lomuto, Hoare, random pivot, introsort |
 
 ## Structure
 

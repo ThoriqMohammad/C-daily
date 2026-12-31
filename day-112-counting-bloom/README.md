@@ -361,4 +361,90 @@ flakiness from hash collisions).
   moderate load; under high load, FP rate
   approaches 100%.
 - **Overflow detection**: count how many slots hit
-  COUNTER_MAX (15). If
+  COUNTER_MAX (15). If many, the filter is
+  overloaded and results are unreliable. Not
+  implemented.
+- **Deletion under high load**: test that
+  insert-delete pairs still work when the filter
+  is near capacity. Verifies the counter
+  arithmetic doesn't drift.
+- **Compare with standard BF**: benchmark both
+  on the same insert/query/delete workload.
+  Standard BF has no delete; counting BF does.
+  Memory: 4x. Time: same per operation.
+- **Real-world use case**: a web cache that uses a
+  counting Bloom filter to track which URLs are
+  in the cache, supporting cache eviction
+  (delete from filter when URL evicted).
+  Standard BF can't do this.
+
+## Assumptions to verify
+
+- **`COUNTER_MAX = 15` (4 bits).** Any 4-bit counter
+  holds 0..15. The `counter_set` function clamps
+  values > 15. On very high load, counters
+  saturate. For the demo's 200 items in 4096
+  slots, the expected max counter is around
+  10 (with Poisson distribution), so 15 is
+  sufficient. On higher loads (e.g., 2000 items),
+  many slots could saturate.
+
+- **The FP rate formula.** For n=200, k=3, m=4096:
+  `(1 - e^(-kn/m))^3 = (1 - e^(-600/4096))^3 ≈
+  (1 - 0.864)^3 ≈ 0.136^3 ≈ 0.0025` (0.25%).
+  The test's "under 5%" is very conservative —
+  the actual rate is ~0.25%, so the test should
+  pass easily. If it fails (fp > 50), something
+  is wrong with the hash function or the
+  counter logic.
+
+- **Test 6's false-positive count.** With 1000
+  absent queries at 0.25% FP rate, expect
+  ~2-3 false positives. The test allows up to
+  50 (5% of 1000). If the count is > 50,
+  the filter is broken (or the hash function
+  is terrible).
+
+- **Counter arithmetic is well-defined.** `uint8_t`
+  values 0..15. `counter_inc` clamps at 15
+  (never wraps to 0). `counter_dec` clamps at
+  0 (never wraps to 15). No overflow/underflow
+  bugs.
+
+- **`CBF_BITS` is even.** 4096 is even, so
+  `CBF_BITS / 2 = 2048` is the byte count.
+  If `CBF_BITS` were odd, the last slot would
+  be in a half-used byte (harmless but
+  wasteful). The demo assumes even (4096).
+
+- **No concurrent access.** The demo is
+  single-threaded. A production counting
+  Bloom filter in a concurrent system would
+  need atomic increments (e.g.,
+  `__atomic_fetch_add`) to avoid races.
+  Not implemented.
+
+- **Hash collisions are probabilistic.** For a
+  good hash function, collisions should follow
+  the Poisson distribution. FNV-1a is reasonably
+  good (uniform distribution) for typical
+  string inputs. For adversarial inputs
+  (attacker-chosen keys), a cryptographic
+  hash (SHA-256) or SipHash would be safer.
+  The demo assumes non-adversarial input.
+
+- **Python 3.9+ is not relevant here** — this is C.
+
+- **No performance claims beyond "fast".**
+  Each operation is O(k) hash computations
+  plus O(k) counter operations. For k=3 and
+  short strings (10-30 chars), this is
+  microseconds. For a million operations,
+  seconds. No specific benchmark numbers
+  are claimed.
+
+## Commit message
+
+```
+Day 112: counting_bloom — 4-bit counters, deletion, false-positive rate
+```

@@ -138,6 +138,7 @@ for systems and security roles.
 | 109 | `bignum_factorials` | ⚙️ Pure C | Decimal bignums, carry propagation, 100! in 158 digits |
 | 110 | `quicksort` | ⚙️ Pure C | Lomuto, Hoare, random pivot, introsort |
 | 111 | `futex_demo` | 🐧 Linux Kernel | Futex mutex, CAS fast path, FUTEX_WAIT/WAKE |
+| 112 | `counting_bloom` | ⚙️ Pure C | 4-bit counters, deletion, false-positive rate |
 
 ## Structure
 

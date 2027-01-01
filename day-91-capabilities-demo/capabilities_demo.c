@@ -106,6 +106,7 @@
 #include <string.h>
 #include <errno.h>
 #include <unistd.h>
+#include <sys/wait.h>
 #include <sys/syscall.h>
 #include <sys/capability.h>
 #include <sys/socket.h>

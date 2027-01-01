@@ -363,15 +363,15 @@ static void test_empty_vs_single_byte(void)
 
     uint8_t digest[32];
     sha256((const uint8_t *)"", 0, digest);
-    for (int i = 0; i < 32; i++) sprintf(h_empty + i*2, "%02x", digest);
+    for (int i = 0; i < 32; i++) sprintf(h_empty + i*2, "%02x", digest[i]);
 
     uint8_t zero_byte = 0;
     sha256(&zero_byte, 1, digest);
-    for (int i = 0; i < 32; i++) sprintf(h_zero + i*2, "%02x", digest);
+    for (int i = 0; i < 32; i++) sprintf(h_zero + i*2, "%02x", digest[i]);
 
     uint8_t one_byte = 1;
     sha256(&one_byte, 1, digest);
-    for (int i = 0; i < 32; i++) sprintf(h_one + i*2, "%02x", digest);
+    for (int i = 0; i < 32; i++) sprintf(h_one + i*2, "%02x", digest[i]);
 
     printf("  empty:  %s\n", h_empty);
     printf("  \\x00:   %s\n", h_zero);

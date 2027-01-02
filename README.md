@@ -139,6 +139,8 @@ for systems and security roles.
 | 110 | `quicksort` | ⚙️ Pure C | Lomuto, Hoare, random pivot, introsort |
 | 111 | `futex_demo` | 🐧 Linux Kernel | Futex mutex, CAS fast path, FUTEX_WAIT/WAKE |
 | 112 | `counting_bloom` | ⚙️ Pure C | 4-bit counters, deletion, false-positive rate |
+| 113 | `prime_gaps` | 📐 Math | Sieve of Eratosthenes, gap records, twin primes |
+| 114 | `wythoff_nim` | 🎮 Game | Beatty sequences, losing positions, winning move |
 
 ## Structure
 

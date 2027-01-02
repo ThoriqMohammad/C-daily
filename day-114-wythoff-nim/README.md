@@ -33,16 +33,13 @@ to one of these.
 
 ### Finding the move
 
-From `(a, b)` with `a ≤ b`:
+From `(a, b)` with `a ≤ b`, let `d = b − a` and `t = ⌊dφ⌋`. The only losing pair with difference `d` is `(t, t + d)`.
 
-1. If `a == ⌊(b−a)φ⌋`, already losing.
-2. Try reducing the larger pile to `⌊dφ²⌋` where `d = b−a`.
-3. Try equal removal from both (`(a−k, b−k)`).
-4. Try reducing either pile alone.
+1. If `a == t`, the position is already losing; there is no winning move.
+2. If `a > t`, remove `a − t` from **both** piles, giving `(t, t + d)`.
+3. If `a < t`, reduce the **larger** pile alone. `a` belongs to exactly one losing pair; reduce `b` to that pair's other member.
 
-Step 2 is the closed-form move; steps 3–4 are a search
-fallback that always finds one when step 2 misses (small
-piles, edge cases).
+Every winning position is covered, so no search is needed. The search is kept as a cross-check in the tests.
 
 ### Integer phi
 

@@ -65,10 +65,7 @@ Self-tests print `ok`/`FAIL`. Six groups:
 - **`beatty_phi` uses integer sqrt**, corrected by two
   while-loops so `⌊k√5⌋` is exact for the tested range.
 - **`is_losing` sorts `(a,b)` first**, so swaps are handled.
-- **`winning_move` tries the closed form first**, then
-  falls back to search over the small piles. For `a, b`
-  up to 1,000,000 the search is only reached when the
-  closed form misses, which is rare.
+- **`winning_move` uses the closed form** described above. A brute-force search over all legal moves is kept only as a cross-check in the tests.
 - **`parse_long` caps inputs at 1,000,000** to keep the
   search fallback bounded.
 - **No `-lm`-free version**; `sqrt` is used.
